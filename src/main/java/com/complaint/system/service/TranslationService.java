@@ -1,5 +1,6 @@
 package com.complaint.system.service;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.http.*;
@@ -12,8 +13,8 @@ public class TranslationService {
     private static final String API_URL =
         "https://router.huggingface.co/hf-inference/models/Helsinki-NLP/opus-mt-mul-en";
 
-   @Value("${HF_TOKEN}")
-private String hfToken;
+    @Value("${HF_TOKEN}")
+    private String hfToken;
 
     private static final int MAX_RETRIES = 5;
     private static final int RETRY_DELAY_MS = 8000;
@@ -26,9 +27,8 @@ private String hfToken;
 
                 RestTemplate restTemplate = new RestTemplate();
 
-                // FIX: use .set() instead of setContentType/setBearerAuth
                 HttpHeaders headers = new HttpHeaders();
-                headers.set("Authorization", "Bearer " + API_TOKEN);
+                headers.set("Authorization", "Bearer " + hfToken);
                 headers.set("Content-Type", "application/json");
                 headers.set("Accept", "application/json");
 
